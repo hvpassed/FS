@@ -811,6 +811,8 @@ When the style class is present, the field automatically calculates the label wi
       <summary>
         <para>
  The string representing the label that will appear beside the field.
+ If the string is empty, the label element is removed from the hierarchy.
+ If the string is not empty, the label element is added to the hierarchy.
  </para>
       </summary>
     </member>
@@ -2396,6 +2398,14 @@ When the style class is present, the field automatically calculates the label wi
       <summary>
         <para>
  Obsolete, will be removed from the API.
+ </para>
+      </summary>
+    </member>
+    <member name="P:UnityEngine.UIElements.BaseVerticalCollectionView.selectedIds">
+      <summary>
+        <para>
+ Returns the persistent IDs of selected items in the data source, regardless of whether they are collapsed or not. Always returns an enumerable, even if no item is selected, or a
+ single item is selected.
  </para>
       </summary>
     </member>
@@ -10464,17 +10474,17 @@ When the style class is present, the field automatically calculates the label wi
     <member name="M:UnityEngine.UIElements.Label.#ctor">
       <summary>
         <para>
- Constructs a label.
+ Constructs a Label with no initial text.
  </para>
       </summary>
     </member>
     <member name="M:UnityEngine.UIElements.Label.#ctor(System.String)">
       <summary>
         <para>
- Constructs a label.
+ Constructs a Label displaying the specified text.
  </para>
       </summary>
-      <param name="text">The text to be displayed.</param>
+      <param name="text">The initial text to be displayed in the Label.</param>
     </member>
     <member name="T:UnityEngine.UIElements.Label.UxmlFactory">
       <summary>
@@ -14234,7 +14244,7 @@ When the style class is present, the field automatically calculates the label wi
     <member name="M:UnityEngine.UIElements.RuntimePanelUtils.ResetDynamicAtlas(UnityEngine.UIElements.IPanel)">
       <summary>
         <para>
- Resets the dynamic atlas of the panel. Textured elements will be repainted.
+ Resets the dynamic atlas of the panel.
  </para>
       </summary>
       <param name="panel"></param>

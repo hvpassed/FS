@@ -567,7 +567,7 @@
     </member>
     <member name="M:UnityEngine.Terrain.GetPosition">
       <summary>
-        <para>Get the position of the terrain.</para>
+        <para>Get the world space position of the terrain.</para>
       </summary>
     </member>
     <member name="M:UnityEngine.Terrain.GetSplatMaterialPropertyBlock(UnityEngine.MaterialPropertyBlock)">
@@ -811,7 +811,7 @@
     </member>
     <member name="P:UnityEngine.TerrainData.heightmapResolution">
       <summary>
-        <para>The size of the heightmap in texels for either the width or the height.</para>
+        <para>The size of the in texels for both the width and height. When setting the heightmap resolution, Unity clamps the value to one of 33, 65, 129, 257, 513, 1025, 2049, or 4097.</para>
       </summary>
     </member>
     <member name="P:UnityEngine.TerrainData.heightmapScale">
@@ -846,7 +846,7 @@
     </member>
     <member name="P:UnityEngine.TerrainData.size">
       <summary>
-        <para>The total size in world units of the terrain.</para>
+        <para>The total size in world units of the terrain: width, height, and length.</para>
       </summary>
     </member>
     <member name="P:UnityEngine.TerrainData.splatPrototypes">
@@ -876,7 +876,7 @@
     </member>
     <member name="P:UnityEngine.TerrainData.treePrototypes">
       <summary>
-        <para>The list of tree prototypes available in the inspector.</para>
+        <para>The list of TreePrototypes available in the inspector.</para>
       </summary>
     </member>
     <member name="P:UnityEngine.TerrainData.wavingGrassAmount">
@@ -992,7 +992,7 @@
     </member>
     <member name="M:UnityEngine.TerrainData.GetHeight(System.Int32,System.Int32)">
       <summary>
-        <para>Gets the world space height of the Terrain at a certain point x,y without adding the Terrain's world position y.</para>
+        <para>Calculates the height in world space units of a point on the heightmap. x and y are pixel coordinates in the heightmap, and the returned value does not take into account the heightmap's position.</para>
       </summary>
       <param name="x"></param>
       <param name="y"></param>

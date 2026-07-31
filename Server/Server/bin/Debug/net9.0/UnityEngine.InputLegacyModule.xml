@@ -219,7 +219,7 @@
       <summary>
         <para>Should  Back button quit the application?
 
-Only usable on Android, Windows Phone or Windows Tablets.</para>
+Only usable on Android or Universal Windows Platform (UWP).</para>
       </summary>
     </member>
     <member name="P:UnityEngine.Input.compass">

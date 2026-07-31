@@ -1883,67 +1883,67 @@ Will terminate currently on-going broadcast. If no broadcast is in progress, doe
     </member>
     <member name="T:UnityEngine.AudioType">
       <summary>
-        <para>Type of the imported(native) data.</para>
+        <para>The format type of the imported (native) data.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.ACC">
       <summary>
-        <para>Acc - not supported.</para>
+        <para>The audio file you want to stream has the Advanced Audio Coding (AAC) digital audio file format. Unity doesn’t natively support this format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.AIFF">
       <summary>
-        <para>Aiff.</para>
+        <para>The audio file you want to stream has the Audio Interchange File Format (AIFF) audio file format. Unity doesn’t support this format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.AUDIOQUEUE">
       <summary>
-        <para>iPhone hardware decoder, supports AAC, ALAC and MP3. Extracodecdata is a pointer to an FMOD_AUDIOQUEUE_EXTRACODECDATA structure.</para>
+        <para>The audio file you want to stream uses Apple’s Audio Queue file format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.IT">
       <summary>
-        <para>Impulse tracker.</para>
+        <para>The audio file you want to stream has the Impulse Tracker (IT) audio file format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.MOD">
       <summary>
-        <para>Protracker / Fasttracker MOD.</para>
+        <para>The audio file you want to stream has the Protracker / Fasttracker MOD audio file format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.MPEG">
       <summary>
-        <para>MP2/MP3 MPEG.</para>
+        <para>The audio file you want to stream has the MPEG (MP2 or MP3) audio file format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.OGGVORBIS">
       <summary>
-        <para>Ogg vorbis.</para>
+        <para>The audio file you want to stream has the Ogg Vorbis audio file format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.S3M">
       <summary>
-        <para>ScreamTracker 3.</para>
+        <para>The audio file you want to stream has the  ScreamTracker 3 audio file format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.UNKNOWN">
       <summary>
-        <para>3rd party / unknown plugin format.</para>
+        <para>The audio file you want to stream has a file format that is unknown to Unity.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.VAG">
       <summary>
-        <para>VAG.</para>
+        <para>The audio file you want to stream has the VAG audio file format for PlayStation.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.WAV">
       <summary>
-        <para>Microsoft WAV.</para>
+        <para>The audio file you want to stream has the Microsoft WAV audio file format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.XM">
       <summary>
-        <para>FastTracker 2 XM.</para>
+        <para>The audio file you want to stream has the FastTracker 2 XM audio file format.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.AudioType.XMA">
@@ -2656,11 +2656,6 @@ Will terminate currently on-going broadcast. If no broadcast is in progress, doe
     <member name="T:UnityEngine.BuildCompression">
       <summary>
         <para>Contains information about compression methods, compression levels and block sizes that are supported by Asset Bundle compression at build time and recompression at runtime.</para>
-      </summary>
-    </member>
-    <member name="P:UnityEngine.BuildCompression.enableProtect">
-      <summary>
-        <para>Enable asset bundle protection.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.BuildCompression.LZ4">
@@ -16202,6 +16197,26 @@ For indexed rendering, use Graphics.RenderPrimitivesIndexed. Draws procedural ge
         <para>Defines if enum should be shown in ascending or descending order.</para>
       </summary>
     </member>
+    <member name="T:UnityEngine.InstantiateParameters">
+      <summary>
+        <para>Parameters for Object.Instantiate and Object.InstantiateAsync.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.InstantiateParameters.parent">
+      <summary>
+        <para>The desired parent.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.InstantiateParameters.scene">
+      <summary>
+        <para>The desired scene.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.InstantiateParameters.worldSpace">
+      <summary>
+        <para>Choose between world space or local space.</para>
+      </summary>
+    </member>
     <member name="T:UnityEngine.iOS.ActivityIndicatorStyle">
       <summary>
         <para>ActivityIndicator Style (iOS Specific).</para>
@@ -16765,6 +16780,11 @@ For indexed rendering, use Graphics.RenderPrimitivesIndexed. Draws procedural ge
     <member name="F:UnityEngine.iOS.DeviceGeneration.iPhone16">
       <summary>
         <para>iPhone 16.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.iOS.DeviceGeneration.iPhone16e">
+      <summary>
+        <para>iPhone 16e.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.iOS.DeviceGeneration.iPhone16Plus">
@@ -17492,9 +17512,54 @@ For indexed rendering, use Graphics.RenderPrimitivesIndexed. Draws procedural ge
         <para>F15 function key.</para>
       </summary>
     </member>
+    <member name="F:UnityEngine.KeyCode.F16">
+      <summary>
+        <para>F16 function key.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.KeyCode.F17">
+      <summary>
+        <para>F17 function key.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.KeyCode.F18">
+      <summary>
+        <para>F18 function key.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.KeyCode.F19">
+      <summary>
+        <para>F19 function key.</para>
+      </summary>
+    </member>
     <member name="F:UnityEngine.KeyCode.F2">
       <summary>
         <para>F2 function key.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.KeyCode.F20">
+      <summary>
+        <para>F20 function key.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.KeyCode.F21">
+      <summary>
+        <para>F21 function key.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.KeyCode.F22">
+      <summary>
+        <para>F22 function key.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.KeyCode.F23">
+      <summary>
+        <para>F23 function key.</para>
+      </summary>
+    </member>
+    <member name="F:UnityEngine.KeyCode.F24">
+      <summary>
+        <para>F24 function key.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.KeyCode.F3">
@@ -27163,6 +27228,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">Orientation of the new object.</param>
       <param name="parent">Parent that will be assigned to the new object.</param>
       <param name="instantiateInWorldSpace">When you assign a parent Object, pass true to position the new object directly in world space. Pass false to set the Object’s position relative to its new parent.</param>
+      <param name="parameters">A struct containing all the parameters.</param>
       <param name="scene"></param>
       <returns>
         <para>The instantiated clone.</para>
@@ -27177,6 +27243,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">Orientation of the new object.</param>
       <param name="parent">Parent that will be assigned to the new object.</param>
       <param name="instantiateInWorldSpace">When you assign a parent Object, pass true to position the new object directly in world space. Pass false to set the Object’s position relative to its new parent.</param>
+      <param name="parameters">A struct containing all the parameters.</param>
       <param name="scene"></param>
       <returns>
         <para>The instantiated clone.</para>
@@ -27191,6 +27258,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">Orientation of the new object.</param>
       <param name="parent">Parent that will be assigned to the new object.</param>
       <param name="instantiateInWorldSpace">When you assign a parent Object, pass true to position the new object directly in world space. Pass false to set the Object’s position relative to its new parent.</param>
+      <param name="parameters">A struct containing all the parameters.</param>
       <param name="scene"></param>
       <returns>
         <para>The instantiated clone.</para>
@@ -27205,6 +27273,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">Orientation of the new object.</param>
       <param name="parent">Parent that will be assigned to the new object.</param>
       <param name="instantiateInWorldSpace">When you assign a parent Object, pass true to position the new object directly in world space. Pass false to set the Object’s position relative to its new parent.</param>
+      <param name="parameters">A struct containing all the parameters.</param>
       <param name="scene"></param>
       <returns>
         <para>The instantiated clone.</para>
@@ -27219,6 +27288,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">Orientation of the new object.</param>
       <param name="parent">Parent that will be assigned to the new object.</param>
       <param name="instantiateInWorldSpace">When you assign a parent Object, pass true to position the new object directly in world space. Pass false to set the Object’s position relative to its new parent.</param>
+      <param name="parameters">A struct containing all the parameters.</param>
       <param name="scene"></param>
       <returns>
         <para>The instantiated clone.</para>
@@ -27233,6 +27303,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">Orientation of the new object.</param>
       <param name="parent">Parent that will be assigned to the new object.</param>
       <param name="instantiateInWorldSpace">When you assign a parent Object, pass true to position the new object directly in world space. Pass false to set the Object’s position relative to its new parent.</param>
+      <param name="parameters">A struct containing all the parameters.</param>
       <param name="scene"></param>
       <returns>
         <para>The instantiated clone.</para>
@@ -27243,6 +27314,21 @@ The Player ID is always 1, because only one Editor can be connected.</param>
         <para>You can also use Generics to instantiate objects. See the &lt;a href=" https:docs.microsoft.comen-usdotnetcsharpprogramming-guidegenericsgeneric-methods"&gt;Generic Functions&lt;/a&gt; page for more details.</para>
       </summary>
       <param name="original">Object of type T that you want to clone.</param>
+      <param name="parameters"></param>
+      <param name="parent"></param>
+      <param name="worldPositionStays"></param>
+      <param name="position"></param>
+      <param name="rotation"></param>
+      <returns>
+        <para>Object of type T.</para>
+      </returns>
+    </member>
+    <member name="M:UnityEngine.Object.Instantiate(T,UnityEngine.InstantiateParameters)">
+      <summary>
+        <para>You can also use Generics to instantiate objects. See the &lt;a href=" https:docs.microsoft.comen-usdotnetcsharpprogramming-guidegenericsgeneric-methods"&gt;Generic Functions&lt;/a&gt; page for more details.</para>
+      </summary>
+      <param name="original">Object of type T that you want to clone.</param>
+      <param name="parameters"></param>
       <param name="parent"></param>
       <param name="worldPositionStays"></param>
       <param name="position"></param>
@@ -27256,6 +27342,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
         <para>You can also use Generics to instantiate objects. See the &lt;a href=" https:docs.microsoft.comen-usdotnetcsharpprogramming-guidegenericsgeneric-methods"&gt;Generic Functions&lt;/a&gt; page for more details.</para>
       </summary>
       <param name="original">Object of type T that you want to clone.</param>
+      <param name="parameters"></param>
       <param name="parent"></param>
       <param name="worldPositionStays"></param>
       <param name="position"></param>
@@ -27269,6 +27356,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
         <para>You can also use Generics to instantiate objects. See the &lt;a href=" https:docs.microsoft.comen-usdotnetcsharpprogramming-guidegenericsgeneric-methods"&gt;Generic Functions&lt;/a&gt; page for more details.</para>
       </summary>
       <param name="original">Object of type T that you want to clone.</param>
+      <param name="parameters"></param>
       <param name="parent"></param>
       <param name="worldPositionStays"></param>
       <param name="position"></param>
@@ -27282,6 +27370,21 @@ The Player ID is always 1, because only one Editor can be connected.</param>
         <para>You can also use Generics to instantiate objects. See the &lt;a href=" https:docs.microsoft.comen-usdotnetcsharpprogramming-guidegenericsgeneric-methods"&gt;Generic Functions&lt;/a&gt; page for more details.</para>
       </summary>
       <param name="original">Object of type T that you want to clone.</param>
+      <param name="parameters"></param>
+      <param name="parent"></param>
+      <param name="worldPositionStays"></param>
+      <param name="position"></param>
+      <param name="rotation"></param>
+      <returns>
+        <para>Object of type T.</para>
+      </returns>
+    </member>
+    <member name="M:UnityEngine.Object.Instantiate(T,UnityEngine.Vector3,UnityEngine.Quaternion,UnityEngine.InstantiateParameters)">
+      <summary>
+        <para>You can also use Generics to instantiate objects. See the &lt;a href=" https:docs.microsoft.comen-usdotnetcsharpprogramming-guidegenericsgeneric-methods"&gt;Generic Functions&lt;/a&gt; page for more details.</para>
+      </summary>
+      <param name="original">Object of type T that you want to clone.</param>
+      <param name="parameters"></param>
       <param name="parent"></param>
       <param name="worldPositionStays"></param>
       <param name="position"></param>
@@ -27295,6 +27398,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
         <para>You can also use Generics to instantiate objects. See the &lt;a href=" https:docs.microsoft.comen-usdotnetcsharpprogramming-guidegenericsgeneric-methods"&gt;Generic Functions&lt;/a&gt; page for more details.</para>
       </summary>
       <param name="original">Object of type T that you want to clone.</param>
+      <param name="parameters"></param>
       <param name="parent"></param>
       <param name="worldPositionStays"></param>
       <param name="position"></param>
@@ -27314,6 +27418,23 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
+      <returns>
+        <para>An asynchronous operation that contains the resulting objects.</para>
+      </returns>
+    </member>
+    <member name="M:UnityEngine.Object.InstantiateAsync(T,UnityEngine.InstantiateParameters)">
+      <summary>
+        <para>Captures a snapshot of the original object (that must be related to some GameObject) and returns the AsyncInstantiateOperation.</para>
+      </summary>
+      <param name="original">An existing object that you want to make a copy of.</param>
+      <param name="count">The number of new copies to create.</param>
+      <param name="parent">The parent that will be assigned to the new object or objects.</param>
+      <param name="position">The position for the new object or objects.</param>
+      <param name="rotation">The rotation for the new object or objects.</param>
+      <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
+      <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27329,6 +27450,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27344,6 +27466,23 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
+      <returns>
+        <para>An asynchronous operation that contains the resulting objects.</para>
+      </returns>
+    </member>
+    <member name="M:UnityEngine.Object.InstantiateAsync(T,UnityEngine.Vector3,UnityEngine.Quaternion,UnityEngine.InstantiateParameters)">
+      <summary>
+        <para>Captures a snapshot of the original object (that must be related to some GameObject) and returns the AsyncInstantiateOperation.</para>
+      </summary>
+      <param name="original">An existing object that you want to make a copy of.</param>
+      <param name="count">The number of new copies to create.</param>
+      <param name="parent">The parent that will be assigned to the new object or objects.</param>
+      <param name="position">The position for the new object or objects.</param>
+      <param name="rotation">The rotation for the new object or objects.</param>
+      <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
+      <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27359,6 +27498,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27374,6 +27514,23 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
+      <returns>
+        <para>An asynchronous operation that contains the resulting objects.</para>
+      </returns>
+    </member>
+    <member name="M:UnityEngine.Object.InstantiateAsync(T,System.Int32,UnityEngine.InstantiateParameters)">
+      <summary>
+        <para>Captures a snapshot of the original object (that must be related to some GameObject) and returns the AsyncInstantiateOperation.</para>
+      </summary>
+      <param name="original">An existing object that you want to make a copy of.</param>
+      <param name="count">The number of new copies to create.</param>
+      <param name="parent">The parent that will be assigned to the new object or objects.</param>
+      <param name="position">The position for the new object or objects.</param>
+      <param name="rotation">The rotation for the new object or objects.</param>
+      <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
+      <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27389,6 +27546,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27404,6 +27562,23 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
+      <returns>
+        <para>An asynchronous operation that contains the resulting objects.</para>
+      </returns>
+    </member>
+    <member name="M:UnityEngine.Object.InstantiateAsync(T,System.Int32,UnityEngine.Vector3,UnityEngine.Quaternion,UnityEngine.InstantiateParameters)">
+      <summary>
+        <para>Captures a snapshot of the original object (that must be related to some GameObject) and returns the AsyncInstantiateOperation.</para>
+      </summary>
+      <param name="original">An existing object that you want to make a copy of.</param>
+      <param name="count">The number of new copies to create.</param>
+      <param name="parent">The parent that will be assigned to the new object or objects.</param>
+      <param name="position">The position for the new object or objects.</param>
+      <param name="rotation">The rotation for the new object or objects.</param>
+      <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
+      <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27419,6 +27594,23 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
+      <returns>
+        <para>An asynchronous operation that contains the resulting objects.</para>
+      </returns>
+    </member>
+    <member name="M:UnityEngine.Object.InstantiateAsync(T,System.Int32,System.ReadOnlySpan`1&lt;UnityEngine.Vector3&gt;,System.ReadOnlySpan`1&lt;UnityEngine.Quaternion&gt;,UnityEngine.InstantiateParameters)">
+      <summary>
+        <para>Captures a snapshot of the original object (that must be related to some GameObject) and returns the AsyncInstantiateOperation.</para>
+      </summary>
+      <param name="original">An existing object that you want to make a copy of.</param>
+      <param name="count">The number of new copies to create.</param>
+      <param name="parent">The parent that will be assigned to the new object or objects.</param>
+      <param name="position">The position for the new object or objects.</param>
+      <param name="rotation">The rotation for the new object or objects.</param>
+      <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
+      <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27434,6 +27626,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -27449,6 +27642,7 @@ The Player ID is always 1, because only one Editor can be connected.</param>
       <param name="rotation">The rotation for the new object or objects.</param>
       <param name="positions">The read only span of positions for the new object or objects. The length of the array can be less than count, in which case Unity uses position[i % count].</param>
       <param name="rotations">The read only span of rotations for the new object or objects. The length of the array can be less than count, in which case Unity uses rotation[i % count].</param>
+      <param name="parameters">A struct containing all the parameters</param>
       <returns>
         <para>An asynchronous operation that contains the resulting objects.</para>
       </returns>
@@ -46077,7 +46271,7 @@ Note: This flag does not unload assets which can be referenced by other scenes.<
     </member>
     <member name="P:UnityEngine.Screen.dpi">
       <summary>
-        <para>The current DPI of the screen / device (Read Only).</para>
+        <para>The current pixel density of the screen measured in dots-per-inch (DPI) (Read Only).</para>
       </summary>
     </member>
     <member name="P:UnityEngine.Screen.fullScreen">
@@ -46142,7 +46336,7 @@ Note: This flag does not unload assets which can be referenced by other scenes.<
     </member>
     <member name="M:UnityEngine.Screen.GetDisplayLayout(System.Collections.Generic.List`1&lt;UnityEngine.DisplayInfo&gt;)">
       <summary>
-        <para>Retrieves layout information about connected displays such as names, resolutions and refresh rates.</para>
+        <para>Retrieves layout information about connected displays such as names, resolutions, and refresh rates.</para>
       </summary>
       <param name="displayLayout">Connected display information.</param>
     </member>
@@ -49044,7 +49238,7 @@ Returns NULL if there is no associated alpha Texture for the source Sprite. This
     </member>
     <member name="P:UnityEngine.SystemInfo.processorFrequency">
       <summary>
-        <para>Processor frequency in MHz (Read Only).</para>
+        <para>The processor frequency of the device in MHz (Read Only).</para>
       </summary>
     </member>
     <member name="P:UnityEngine.SystemInfo.processorType">
@@ -51711,7 +51905,7 @@ To see a Texture memory value that takes inputs into account, use `desiredTextur
     </member>
     <member name="P:UnityEngine.TouchScreenKeyboard.area">
       <summary>
-        <para>Returns portion of the screen which is covered by the keyboard.</para>
+        <para>Indicates the portion of the screen that is currently covered by the on-screen keyboard.</para>
       </summary>
     </member>
     <member name="P:UnityEngine.TouchScreenKeyboard.canGetSelection">
@@ -51749,7 +51943,7 @@ To see a Texture memory value that takes inputs into account, use `desiredTextur
     </member>
     <member name="P:UnityEngine.TouchScreenKeyboard.isSupported">
       <summary>
-        <para>Is touch screen keyboard supported.</para>
+        <para>Checks if on-screen keyboards are supported.</para>
       </summary>
     </member>
     <member name="P:UnityEngine.TouchScreenKeyboard.selection">
@@ -56948,7 +57142,7 @@ Additional resources: JobHandle.CombineDependencies.</para>
     </member>
     <member name="T:Unity.Profiling.Memory.MemoryProfiler">
       <summary>
-        <para>Memory profiling API container class.</para>
+        <para>The memory profiler API provides functionality for taking memory snapshots or adding metadata to them.</para>
       </summary>
     </member>
     <member name="?:Unity.Profiling.Memory.MemoryProfiler.CreatingMetadata(System.Action`1&lt;Unity.Profiling.Memory.MemorySnapshotMetadata&gt;)">
@@ -56959,21 +57153,21 @@ Additional resources: JobHandle.CombineDependencies.</para>
     </member>
     <member name="M:Unity.Profiling.Memory.MemoryProfiler.TakeSnapshot(System.String,System.Action`2&lt;System.String,System.Boolean&gt;,Unity.Profiling.Memory.CaptureFlags)">
       <summary>
-        <para>Triggers a memory snapshot capture.</para>
+        <para>Triggers a memory snapshot capture to generate a capture of the memory state that the Memory Profiler can open and analyze.</para>
       </summary>
       <param name="path">Destination path for the memory snapshot file.</param>
-      <param name="finishCallback">Event that is fired once the memory snapshot has finished the process of capturing data.</param>
+      <param name="finishCallback">Event that is fired once the memory snapshot has finished the process of capturing data. The first parameter denotes if a snapshot file was successfully created on the calling device, the second one contains the resulting snapshot path.</param>
+      <param name="screenshotCallback">Event that you can specify to retrieve a screenshot after the snapshot has finished. The first parameter denotes if a screenshot file was successfully created on the calling device, the second one contains the resulting screenshot path and the third one the data of the snapshot as DebugScreenCapture.</param>
       <param name="captureFlags">Flag mask defining the content of the memory snapshot.</param>
-      <param name="screenshotCallback">Event that you can specify to retrieve a screenshot after the snapshot has finished.</param>
     </member>
     <member name="M:Unity.Profiling.Memory.MemoryProfiler.TakeSnapshot(System.String,System.Action`2&lt;System.String,System.Boolean&gt;,System.Action`3&lt;System.String,System.Boolean,Unity.Profiling.DebugScreenCapture&gt;,Unity.Profiling.Memory.CaptureFlags)">
       <summary>
-        <para>Triggers a memory snapshot capture.</para>
+        <para>Triggers a memory snapshot capture to generate a capture of the memory state that the Memory Profiler can open and analyze.</para>
       </summary>
       <param name="path">Destination path for the memory snapshot file.</param>
-      <param name="finishCallback">Event that is fired once the memory snapshot has finished the process of capturing data.</param>
+      <param name="finishCallback">Event that is fired once the memory snapshot has finished the process of capturing data. The first parameter denotes if a snapshot file was successfully created on the calling device, the second one contains the resulting snapshot path.</param>
+      <param name="screenshotCallback">Event that you can specify to retrieve a screenshot after the snapshot has finished. The first parameter denotes if a screenshot file was successfully created on the calling device, the second one contains the resulting screenshot path and the third one the data of the snapshot as DebugScreenCapture.</param>
       <param name="captureFlags">Flag mask defining the content of the memory snapshot.</param>
-      <param name="screenshotCallback">Event that you can specify to retrieve a screenshot after the snapshot has finished.</param>
     </member>
     <member name="M:Unity.Profiling.Memory.MemoryProfiler.TakeTempSnapshot(System.Action`2&lt;System.String,System.Boolean&gt;,Unity.Profiling.Memory.CaptureFlags)">
       <summary>
@@ -56989,7 +57183,7 @@ Additional resources: JobHandle.CombineDependencies.</para>
     </member>
     <member name="P:Unity.Profiling.Memory.MemorySnapshotMetadata.Description">
       <summary>
-        <para>User defined metadata.</para>
+        <para>User defined metadata that provides a description for the memory snapshot.</para>
       </summary>
     </member>
     <member name="T:Unity.Profiling.ProfilerCategory">
@@ -57655,17 +57849,17 @@ Additional resources: JobHandle.CombineDependencies.</para>
     </member>
     <member name="T:UnityEngine.UserAuthorization">
       <summary>
-        <para>Constants to pass to Application.RequestUserAuthorization.</para>
+        <para>Use this enum to request permission from the user’s device for access to system features.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.UserAuthorization.Microphone">
       <summary>
-        <para>Request permission to use any audio input sources attached to the computer.</para>
+        <para>Request permission to use any audio input sources attached to the device.</para>
       </summary>
     </member>
     <member name="F:UnityEngine.UserAuthorization.WebCam">
       <summary>
-        <para>Request permission to use any video input sources attached to the computer.</para>
+        <para>Request permission to use any video input sources attached to the device.</para>
       </summary>
     </member>
     <member name="T:UnityEngine.Vector2">
@@ -59298,12 +59492,12 @@ Additional resources: JobHandle.CombineDependencies.</para>
     </member>
     <member name="T:UnityEngine.Windows.CrashReporting">
       <summary>
-        <para>Exposes useful information related to crash reporting on Windows platforms.</para>
+        <para>Provides information specific to crash reporting on Windows platforms.</para>
       </summary>
     </member>
     <member name="P:UnityEngine.Windows.CrashReporting.crashReportFolder">
       <summary>
-        <para>Returns the path to the crash report folder on Windows.</para>
+        <para>Contains the path to the crash report folder on Windows.</para>
       </summary>
     </member>
     <member name="T:UnityEngine.Windows.Crypto">

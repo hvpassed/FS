@@ -256,12 +256,6 @@ Additional resources: UnityWebRequestAssetBundle.GetAssetBundle, DownloadHandler
       <param name="expectedCRC">CRC of the AssetBundle to test against. Testing this requires additional file reading and computation. Pass in 0 to skip this check. Unity does not compute a CRC when the source and destination BuildCompression are the same, so no CRC verification takes place (see note).</param>
       <param name="priority">The priority at which the recompression operation should run. This sets thread priority during the operation and does not effect the order in which operations are performed. Recompression operations run on a background worker thread.</param>
     </member>
-    <member name="M:UnityEngine.AssetBundle.SetAssetBundleDecryptKey(System.String)">
-      <summary>
-        <para>Set the 16-bytes key for AssetBundle Decryption. Set NULL will remove the key from memory.</para>
-      </summary>
-      <param name="password"></param>
-    </member>
     <member name="M:UnityEngine.AssetBundle.Unload(System.Boolean)">
       <summary>
         <para>Unloads an AssetBundle freeing its data.</para>

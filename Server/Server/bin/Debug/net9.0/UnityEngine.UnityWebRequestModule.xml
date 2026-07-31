@@ -506,7 +506,7 @@
     </member>
     <member name="P:UnityEngine.Networking.UnityWebRequest.timeout">
       <summary>
-        <para>Sets UnityWebRequest to attempt to abort after the number of seconds in timeout have passed.</para>
+        <para>The number of seconds after which UnityWebRequest attempts to abort the request if no response is received.</para>
       </summary>
     </member>
     <member name="P:UnityEngine.Networking.UnityWebRequest.uploadedBytes">
