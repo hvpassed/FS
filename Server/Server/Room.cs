@@ -93,7 +93,15 @@ namespace FS.Server
                     //logger.Warn("[Doupdate]Get Lock");
                     if (!tick2PlayerInfo.TryGetValue(frame, out var toSend))
                     {
+
                         return;
+                    }
+                    foreach (var id in playerId)
+                    {
+                        if (toSend[id] == null)
+                        {
+                            return;
+                        }
                     }
                     needClear = true;
                     
@@ -128,7 +136,8 @@ namespace FS.Server
                     broadcastFrameInput.frameId = frame;
                     broadcastFrameInput.inputCount = playerCount;
                     broadcastFrameInput.inputs = toSend;
-                    logger.Info($"frame send {frame}\n");
+                    // Per-frame logging easily makes the server loop slower than the client.
+                    // logger.Info($"frame send {frame}\n");
                     BoardCastFrameInput(broadcastFrameInput);
                     
                 }
@@ -245,8 +254,10 @@ namespace FS.Server
 
         public void StartGame(ClientSession session,in MsgStartGame msgStartGame)
         {
+            frame = 0;
+            tick2PlayerInfo.Clear();
             session.Send(msgStartGame);
-            //session.Send(msgStartGame);
+            
         }
 
         public void ProcessInput(MsgFrameInput msg)

@@ -23,6 +23,7 @@ namespace FS.Manager
         
         private bool isMovePressed = false;
         private FVector2 _moveVector = FVector2.Zero;
+        private FVector2 _lookVector = FVector2.Zero;
         
         public override void DoAwake()
         {
@@ -57,9 +58,9 @@ namespace FS.Manager
             if (obj.performed)
             {
                 
-                
+
                 var lookVector = (FVector2)(obj.ReadValue<Vector2>());
-                CurrentFrameInput[_gameManager.FrameCount % _maxFrameCount].mouseInput = lookVector;
+                _lookVector = new FVector2(_lookVector.x + lookVector.x, _lookVector.y + lookVector.y);
                 _currentFrameIndex++;
                  
             }
@@ -72,10 +73,6 @@ namespace FS.Manager
 
         private void ProcessMove()
         {
-            if (isMovePressed)
-            {
-                CurrentFrameInput[_gameManager.FrameCount % _maxFrameCount].keyboardInput = _moveVector;
-            }
         }
         
         private void OnMoveCanceled(InputAction.CallbackContext obj)
@@ -123,12 +120,8 @@ namespace FS.Manager
             {
                 return; // Reset to avoid overflow
             }
-            int index =(int) _gameManager.FrameCount% _maxFrameCount;
-
-            
-            
-            CurrentFrameInput[index].keyboardInput = playerInputInfo.keyboardInput;
-            CurrentFrameInput[index].mouseInput = playerInputInfo.mouseInput;
+            _moveVector = playerInputInfo.keyboardInput;
+            _lookVector = playerInputInfo.mouseInput;
             _currentFrameIndex++;
         }
 
@@ -137,9 +130,13 @@ namespace FS.Manager
         {
             //inputCount = _currentFrameIndex;
             inputCount = 1;
-            int index =(int) _gameManager.FrameCount% _maxFrameCount;
-            //Debug.Log($"[{ClassName}] Current Logic Frame Input: {_currentFrameIndex}");
-            return CurrentFrameInput[index];
+            PlayerInputInfo currentInput = new PlayerInputInfo()
+            {
+                keyboardInput = isMovePressed ? _moveVector : FVector2.Zero,
+                mouseInput = _lookVector
+            };
+            _lookVector = FVector2.Zero;
+            return currentInput;
         }
     }
 }

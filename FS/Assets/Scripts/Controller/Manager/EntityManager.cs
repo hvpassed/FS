@@ -43,9 +43,9 @@ namespace FS.Manager
             allPlayers.Clear();
             for(int i = 0;i<msgStartGame.playerCount;i++)
             {
-                Player np = new Player(msgStartGame.playerId);
+                Player np = new Player(i);
                 
-                Debug.Log($"[{ClassName}] create player {msgStartGame.playerId}");
+                Debug.Log($"[{ClassName}] create player {i}");
                 np.transform.Position = new FVector3(0, 0, 0);
                 allPlayers.Add(np);
             }
@@ -55,37 +55,42 @@ namespace FS.Manager
 
         public override void DoUpdate(Fix64 deltaTime)
         {
-            UpdateFrameInput();
+            if (!UpdateFrameInput())
+            {
+                return;
+            }
+
             foreach (Player player in allPlayers)
             {
                 player.DoUpdate(deltaTime);
             }
         }
 
-        public void UpdateFrameInput()
+        public bool UpdateFrameInput()
         {
             var currentFrameInput = _networkManager.GetCurrentFrameInput();
-            if (currentFrameInput == null)
+            if (currentFrameInput == null || currentFrameInput.Length == 0)
             {
-                Debug.LogWarning($"[{ClassName}] No current frame input found.");
-                return;
+                return false;
             }
 
-            foreach (Player player in allPlayers)
+            for (int i = 0; i < allPlayers.Count; i++)
             {
-                if(currentFrameInput!=null)
+                if (currentFrameInput.Length <= i)
                 {
-                    if (player == null)
-                    {
-                        Debug.LogError($"[{ClassName}] Plyar {currentPlayerId} is null.");
-                    }
-                    else
-                    {
-
-                        player.InputInfos.keyboardInput = currentFrameInput.keyboardInput;
-                    }
+                    Debug.LogError($"[{ClassName}] input length {currentFrameInput.Length} is less than or equal to player index {i}");
+                    return false;
                 }
+                if(currentFrameInput[i] == null)
+                {
+                    Debug.LogError($"[{ClassName}] Current frame input for player {i} is null.");
+                    return false;   
+                }
+                allPlayers[i].InputInfos.keyboardInput = currentFrameInput[i].keyboardInput;
+                allPlayers[i].InputInfos.mouseInput = currentFrameInput[i].mouseInput;
             }
+
+            return true;
         }
     }
 }

@@ -36,6 +36,7 @@ namespace FS.Server
         {
             
             _tcpClient = tcpClient;
+            _tcpClient.NoDelay = true;
             isConnected = true;
         }
 

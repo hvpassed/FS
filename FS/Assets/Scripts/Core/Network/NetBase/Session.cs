@@ -40,6 +40,7 @@ namespace FS.Network
             _networkManager = NetworkManager.Instance;
             _gameManager = GameManager.Instance;
             _tcpClient = new TcpClient();
+            _tcpClient.NoDelay = true;
             ClassName = GetType().Name;
         }
         

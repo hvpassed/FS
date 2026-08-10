@@ -3,6 +3,7 @@
 using System;
 using System.IO;
 using System.Net.Sockets;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -13,7 +14,8 @@ namespace FS.Network
     {
         private NetworkStream _networkStream;
         private readonly string ClassName;
-        
+        private readonly SemaphoreSlim _semaphoreSlim = new SemaphoreSlim(1, 1);
+
         public Sender(NetworkStream networkStream)
         {
             _networkStream = networkStream;
@@ -33,6 +35,7 @@ namespace FS.Network
 #endif
                 return false;
             }
+            await _semaphoreSlim.WaitAsync();
 
             try
             {
@@ -90,6 +93,10 @@ namespace FS.Network
 #endif
                 //Debug.LogError($"[{ClassName}] Send failed: {ex.Message}");
                 return false;
+            }
+            finally
+            {
+                _semaphoreSlim.Release();
             }
         }
     }

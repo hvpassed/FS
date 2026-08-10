@@ -19,6 +19,7 @@ public class PacketStatisticsView : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        packetInfo.text = $"Recv Packet:{_networkManager.receivedPacket}\nSend Packet:{_networkManager.sendedPacket}";
+        packetInfo.text = $"Recv Packet:{_networkManager.receivedPacket}\nSend Packet:{_networkManager.sendedPacket}\nSend Frame:{_networkManager.SendFrame}\nSync Frame:{_networkManager.syncFrame}\nBuffered Frame:{_networkManager.BufferedFrame}\nSend Lead:{_networkManager.SendFrameLead}";
     }
 }
+            

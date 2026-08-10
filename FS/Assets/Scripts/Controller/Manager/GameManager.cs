@@ -70,7 +70,18 @@ namespace FS.Manager
         [NonSerialized]
         private long frameCount = 0;
 
-         public long FrameCount => frameCount;
+
+        [NonSerialized] private long clientSendFrame = 0; // 客户端下一个发送帧号
+        [NonSerialized] private long clientSyncFrame = 0; // 客户端下一个执行帧号
+        
+
+        public long FrameCount => frameCount;
+        public long ClientSendFrame
+        {
+            get => clientSendFrame;
+            set => clientSendFrame = value;
+        }
+        
         private ResourcesManager _resourcesManager;
         private NetworkManager _networkManager;
         
@@ -182,6 +193,13 @@ namespace FS.Manager
 
         public override void DoLateUpdate()
         {
+            if (hasStart && NetworkManager.Instance != null)
+            {
+                frameCount = NetworkManager.Instance.syncFrame;
+                clientSyncFrame = NetworkManager.Instance.syncFrame;
+                return;
+            }
+
             frameCount++;
         }
 
@@ -273,7 +291,11 @@ namespace FS.Manager
             hasStart = true;
             PlayerId = msgStartGame.playerId;
             PlayerCount = msgStartGame.playerCount;
+            frameCount = 0;
             EntityManager.Instance.StartGame(msgStartGame);
+            clientSendFrame = 0;
+            clientSyncFrame = 0;
+            NetworkManager.Instance.StartGame(msgStartGame);
         }
     }
 }

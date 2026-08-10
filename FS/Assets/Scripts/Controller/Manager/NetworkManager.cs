@@ -33,6 +33,11 @@ namespace FS.Manager
         public long syncFrame = 0;
         public long receivedFrame = 0;
         List<PlayerInputInfo> acceptedPlayerInputInfos = new List<PlayerInputInfo>(10000);
+        private Dictionary<long, PlayerInputInfo[]> frameInputs = new Dictionary<long, PlayerInputInfo[]>();
+        private const int MaxSendFrameLead = 3;
+        public long SendFrame => _gameManager?.ClientSendFrame ?? 0;
+        public long BufferedFrame => receivedFrame - syncFrame;
+        public long SendFrameLead => SendFrame - syncFrame;
         public override void DoAwake()
         {
             
@@ -74,7 +79,7 @@ namespace FS.Manager
                     Debug.Log($"[{ClassName}] NetworkManager Connect Success");
                     Debug.Log($"[{ClassName}] GameManage start to update");
  
-                    _session.StartReceiving();
+                    _ = _session.StartReceiving();
                     startOnce = true;
                 }
             }
@@ -86,22 +91,16 @@ namespace FS.Manager
         public override void DoUpdate(Fix64 deltaTime)
         {
             _playerInputManager._DoUpdate(deltaTime);
-            // msgFrameInput.playerId = _gameManager.PlayerId;
-            // msgFrameInput.frameId = _gameManager.frameCount;
-            // //msgFrameInput.delteTime = deltaTime;
-            // _session.Send(msgFrameInput);
+            if (SendFrameLead >= MaxSendFrameLead)
+            {
+                return;
+            }
+
             PlayerInputInfo  currentFrameInfo = _playerInputManager.GetCurrentFrameInfo(out int inputCount);
-            Debug.Log($"[{ClassName}] GetCurrentFrameInfo {currentFrameInfo}");
-            var frameInput = new MsgFrameInput(_gameManager.PlayerId, _gameManager.FrameCount, currentFrameInfo, inputCount);
-            Debug.Log($"[{ClassName}] MsgFrameInput {frameInput.inputs[0]}");
-            byte[] message = MessageFactory.CreateMessage(frameInput);
-            MsgFrameInput des = MessageFactory.ParseMessage(message,out var type,true) as MsgFrameInput;
-            Debug.Log($"[{ClassName}] processed MsgFrameInput {des.inputs[0]}");
-            _session.Send(frameInput);
-            
-            
-            
-            //_playerInputManager.DoOnLateUpdate();
+            long frameId = _gameManager.ClientSendFrame;
+            var frameInput = new MsgFrameInput(_gameManager.PlayerId, frameId, currentFrameInfo, inputCount);
+            _ = _session.Send(frameInput);
+            _gameManager.ClientSendFrame = frameId + 1;
         }
 
         private void ProcessMsgCtl()
@@ -127,46 +126,54 @@ namespace FS.Manager
 
         public void PushMsgFrameInput(MsgFrameInput serverFrameInput)
         {
+            if (serverFrameInput == null || serverFrameInput.inputs == null)
+            {
+                return;
+            }
+
+            if (serverFrameInput.frameId < syncFrame)
+            {
+                return;
+            }
  
 
             //TODO:修改成保存全部
             //syncFrame = serverFrameInput.frameId;
-            receivedFrame++;
-            if (serverFrameInput.inputCount >= _gameManager.PlayerId)
-            {
-                //Debug.Log($"Recv input action : {serverFrameInput.inputs[_gameManager.PlayerId].keyboardInput}");
-                //acceptedPlayerInputInfos[(int)receivedFrame] = serverFrameInput.inputs[_gameManager.PlayerId];
-                acceptedPlayerInputInfos.Add(serverFrameInput.inputs[_gameManager.PlayerId]);
-                Debug.Log($"[{ClassName}] {receivedFrame} {Thread.CurrentThread.ManagedThreadId} Recv input action : {serverFrameInput.inputs[_gameManager.PlayerId].keyboardInput}, " +
-                          $"{serverFrameInput.inputs[_gameManager.PlayerId].mouseInput}");
-            }
+            receivedFrame = System.Math.Max(receivedFrame, serverFrameInput.frameId + 1);
+            frameInputs[serverFrameInput.frameId] = serverFrameInput.inputs;
  
             
         }
         
         
-        public PlayerInputInfo GetCurrentFrameInput()
+        public PlayerInputInfo[] GetCurrentFrameInput()
         {
             //TODO:随之修改成保存全部
             int current = (int)(syncFrame);
             if (current < 0 || current >= receivedFrame)//执行超前了
             {
-                Debug.LogWarning($"[{ClassName}] Getting frame:{current} with received {receivedFrame}");
-                return PlayerInputInfo.Empty;
+                // TODO:?是否有更好的写法
+                return null;
             }
-
-            syncFrame++;
+            
             try
             {
+                if (!frameInputs.TryGetValue(syncFrame, out var inputs))
+                {
+                    return null;
+                }
 
-
-                return acceptedPlayerInputInfos[current];
+                frameInputs.Remove(syncFrame);
+                syncFrame++;
+                return inputs;
+                
             }
             catch (Exception e)
             {
                 
                 Debug.LogError($"[{ClassName}] index: {current} {Thread.CurrentThread.ManagedThreadId}  {acceptedPlayerInputInfos.Count}\nError getting frame input: {e.Message}\n,s:{e.StackTrace}");
-                return PlayerInputInfo.Empty;
+                // TODO:?是否有更好的写法
+                return null;
             }
         }
         
@@ -181,6 +188,14 @@ namespace FS.Manager
             _session.Dispose();
         }
 
+        public void StartGame(MsgStartGame msgStartGame)
+        {
+            syncFrame = 0;
+            receivedFrame = 0; 
+            _gameManager.ClientSendFrame = 0;
+            acceptedPlayerInputInfos.Clear();
+            frameInputs.Clear();
+        }
  
     }
 }
