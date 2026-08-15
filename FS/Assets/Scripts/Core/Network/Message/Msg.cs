@@ -143,6 +143,9 @@ namespace FS.Logic
          var msg = MessagePackSerializer.Deserialize<MsgFrameInput>(data ) as MsgFrameInput;
          playerId = msg.playerId;
          frameId = msg.frameId;
+         inputs = msg.inputs;
+         inputCount = msg.inputCount;
+         serverFrame = msg.serverFrame;
 
       }
 
@@ -163,6 +166,128 @@ namespace FS.Logic
 
       [Key(2)] public PlayerInputInfo[] inputs;
       [Key(3)] public int inputCount;
+      [Key(4)] public long serverFrame;
+   }
+
+   [MessagePackObject]
+   public class MsgJoinGame : BaseMessageFormater
+   {
+      [IgnoreMember]
+      public override MessageType Type => MessageType.JoinGame;
+
+      [Key(0)]
+      public int protocolVersion = 1;
+
+      public override byte[] Serialize() => MessagePackSerializer.Serialize(this);
+      public override byte[] ToBytes() => Serialize();
+
+      public override void FromBytes(byte[] data)
+      {
+         protocolVersion = MessagePackSerializer.Deserialize<MsgJoinGame>(data).protocolVersion;
+      }
+
+      public override T FromBytes<T>(byte[] data) => MessagePackSerializer.Deserialize<T>(data);
+   }
+
+   [MessagePackObject]
+   public class MsgJoinGameAck : BaseMessageFormater
+   {
+      [IgnoreMember]
+      public override MessageType Type => MessageType.JoinGameAck;
+
+      [Key(0)] public int playerId;
+      [Key(1)] public int playerCount;
+      [Key(2)] public long serverFrame;
+      [Key(3)] public int[] playerIds;
+      [Key(4)] public long[] playerJoinFrames;
+      [Key(5)] public long[] playerLeaveFrames;
+
+      public override byte[] Serialize() => MessagePackSerializer.Serialize(this);
+      public override byte[] ToBytes() => Serialize();
+
+      public override void FromBytes(byte[] data)
+      {
+         var msg = MessagePackSerializer.Deserialize<MsgJoinGameAck>(data);
+         playerId = msg.playerId;
+         playerCount = msg.playerCount;
+         serverFrame = msg.serverFrame;
+         playerIds = msg.playerIds;
+         playerJoinFrames = msg.playerJoinFrames;
+         playerLeaveFrames = msg.playerLeaveFrames;
+      }
+
+      public override T FromBytes<T>(byte[] data) => MessagePackSerializer.Deserialize<T>(data);
+   }
+
+   [MessagePackObject]
+   public class MsgPlayerJoined : BaseMessageFormater
+   {
+      [IgnoreMember]
+      public override MessageType Type => MessageType.PlayerJoined;
+
+      [Key(0)] public int playerId;
+      [Key(1)] public int playerCount;
+      [Key(2)] public long joinFrame;
+      [Key(3)] public long serverFrame;
+
+      public override byte[] Serialize() => MessagePackSerializer.Serialize(this);
+      public override byte[] ToBytes() => Serialize();
+
+      public override void FromBytes(byte[] data)
+      {
+         var msg = MessagePackSerializer.Deserialize<MsgPlayerJoined>(data);
+         playerId = msg.playerId;
+         playerCount = msg.playerCount;
+         joinFrame = msg.joinFrame;
+         serverFrame = msg.serverFrame;
+      }
+
+      public override T FromBytes<T>(byte[] data) => MessagePackSerializer.Deserialize<T>(data);
+   }
+
+   [MessagePackObject]
+   public class MsgLeaveGame : BaseMessageFormater
+   {
+      [IgnoreMember]
+      public override MessageType Type => MessageType.LeaveGame;
+
+      [Key(0)] public int protocolVersion = 1;
+
+      public override byte[] Serialize() => MessagePackSerializer.Serialize(this);
+      public override byte[] ToBytes() => Serialize();
+
+      public override void FromBytes(byte[] data)
+      {
+         protocolVersion = MessagePackSerializer.Deserialize<MsgLeaveGame>(data).protocolVersion;
+      }
+
+      public override T FromBytes<T>(byte[] data) => MessagePackSerializer.Deserialize<T>(data);
+   }
+
+   [MessagePackObject]
+   public class MsgPlayerLeft : BaseMessageFormater
+   {
+      [IgnoreMember]
+      public override MessageType Type => MessageType.PlayerLeft;
+
+      [Key(0)] public int playerId;
+      [Key(1)] public int playerCount;
+      [Key(2)] public long leaveFrame;
+      [Key(3)] public long serverFrame;
+
+      public override byte[] Serialize() => MessagePackSerializer.Serialize(this);
+      public override byte[] ToBytes() => Serialize();
+
+      public override void FromBytes(byte[] data)
+      {
+         var msg = MessagePackSerializer.Deserialize<MsgPlayerLeft>(data);
+         playerId = msg.playerId;
+         playerCount = msg.playerCount;
+         leaveFrame = msg.leaveFrame;
+         serverFrame = msg.serverFrame;
+      }
+
+      public override T FromBytes<T>(byte[] data) => MessagePackSerializer.Deserialize<T>(data);
    }
    
 }

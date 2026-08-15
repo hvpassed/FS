@@ -223,6 +223,15 @@ namespace FS.Network
                 case MessageType.FrameInput:
                     _networkManager.PushMsgFrameInput((MsgFrameInput)message);
                     break;
+                case MessageType.JoinGameAck:
+                    _gameManager.JoinGame((MsgJoinGameAck)message);
+                    break;
+                case MessageType.PlayerJoined:
+                    _gameManager.PlayerJoined((MsgPlayerJoined)message);
+                    break;
+                case MessageType.PlayerLeft:
+                    _gameManager.PlayerLeft((MsgPlayerLeft)message);
+                    break;
             }
         }
     }

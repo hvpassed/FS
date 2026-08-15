@@ -95,6 +95,7 @@ namespace FS.Manager
         public int PlayerCount;
 
         private float lastStepTime = 0;
+        private const int MaxCatchUpFramesPerUpdate = 16;
 
         #region  MonoLifeCycle
         
@@ -251,18 +252,34 @@ namespace FS.Manager
         {
             if(!hasStart) return;
             passTime += Time.deltaTime;
-            if(passTime>intervalTime)
+            Fix64 deltaTime = (Fix64)intervalTime;
+            int sendSteps = 0;
+            while (passTime >= intervalTime && sendSteps < 4)
             {
                 passTime -= intervalTime;
-                //Debug.Log($"{Time.deltaTime}");
+                _networkManager.DoUpdate(deltaTime);
+                sendSteps++;
+            }
 
-            
-            
-                
-                
-                
-                Step();
-                _DoLateUpdate();
+            int maxSimulationSteps = _networkManager.ExecutionBacklog > 1
+                ? MaxCatchUpFramesPerUpdate
+                : 1;
+            for (int i = 0; i < maxSimulationSteps; i++)
+            {
+                if (!hasStart)
+                {
+                    break;
+                }
+
+                long beforeStep = _networkManager.syncFrame;
+                EntityManager.Instance.DoUpdate(deltaTime);
+                if (_networkManager.syncFrame == beforeStep)
+                {
+                    break;
+                }
+
+                frameCount = _networkManager.syncFrame;
+                clientSyncFrame = _networkManager.syncFrame;
             }
         }
 
@@ -296,6 +313,47 @@ namespace FS.Manager
             clientSendFrame = 0;
             clientSyncFrame = 0;
             NetworkManager.Instance.StartGame(msgStartGame);
+        }
+
+        public void JoinGame(MsgJoinGameAck joinGameAck)
+        {
+            Debug.Log($"[{ClassName}] Joined as player {joinGameAck.playerId}, server frame {joinGameAck.serverFrame}");
+            PlayerId = joinGameAck.playerId;
+            PlayerCount = joinGameAck.playerCount;
+            frameCount = 0;
+            clientSyncFrame = 0;
+            passTime = 0;
+            EntityManager.Instance.StartGame(joinGameAck);
+            NetworkManager.Instance.JoinGame(joinGameAck);
+            clientSendFrame = NetworkManager.Instance.SendFrame;
+            hasStart = true;
+        }
+
+        public void PlayerJoined(MsgPlayerJoined playerJoined)
+        {
+            PlayerCount = playerJoined.playerCount;
+            NetworkManager.Instance.UpdateServerFrame(playerJoined.serverFrame);
+            EntityManager.Instance.SchedulePlayerJoin(playerJoined.playerId, playerJoined.joinFrame);
+            Debug.Log($"[{ClassName}] Player {playerJoined.playerId} will join at frame {playerJoined.joinFrame}");
+        }
+
+        public void LeaveGame()
+        {
+            NetworkManager.Instance.LeaveGame();
+        }
+
+        public void PlayerLeft(MsgPlayerLeft playerLeft)
+        {
+            PlayerCount = playerLeft.playerCount;
+            NetworkManager.Instance.UpdateServerFrame(playerLeft.serverFrame);
+            EntityManager.Instance.SchedulePlayerLeave(playerLeft.playerId, playerLeft.leaveFrame);
+            Debug.Log($"[{ClassName}] Player {playerLeft.playerId} will leave at frame {playerLeft.leaveFrame}");
+        }
+
+        public void LocalPlayerLeft()
+        {
+            hasStart = false;
+            NetworkManager.Instance.CompleteLeave();
         }
     }
 }

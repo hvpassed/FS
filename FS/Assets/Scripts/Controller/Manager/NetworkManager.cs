@@ -8,6 +8,7 @@ using FS.Logic;
 using FS.Model;
 using FS.Network;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace FS.Manager
 {
@@ -28,16 +29,23 @@ namespace FS.Manager
         
         private FSPlayerInputManager _playerInputManager;
         private MsgFrameInput msgFrameInput;
+        private bool isLeaving;
 
 
         public long syncFrame = 0;
         public long receivedFrame = 0;
         List<PlayerInputInfo> acceptedPlayerInputInfos = new List<PlayerInputInfo>(10000);
         private Dictionary<long, PlayerInputInfo[]> frameInputs = new Dictionary<long, PlayerInputInfo[]>();
+        private readonly object frameInputLock = new object();
         private const int MaxSendFrameLead = 3;
+        public const int ServerFrameDelay = 3;
+        public long ServerFrame { get; private set; }
         public long SendFrame => _gameManager?.ClientSendFrame ?? 0;
-        public long BufferedFrame => receivedFrame - syncFrame;
-        public long SendFrameLead => SendFrame - syncFrame;
+        public long BufferedFrame => System.Math.Max(0, receivedFrame - syncFrame);
+        public long SendFrameLead => SendFrame - ServerFrame;
+        public long ExecutionTargetFrame => System.Math.Max(0, ServerFrame - ServerFrameDelay);
+        public long ExecutionBacklog => System.Math.Max(0, ExecutionTargetFrame - syncFrame);
+        public bool IsLeaving => isLeaving;
         public override void DoAwake()
         {
             
@@ -68,6 +76,11 @@ namespace FS.Manager
 
         public void Update()
         {
+            if (_gameManager != null && _gameManager.hasStart &&
+                Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            {
+                LeaveGame();
+            }
 
             //ProcessMsgCtl();
             if (!_gameManager.hasStart)
@@ -80,6 +93,7 @@ namespace FS.Manager
                     Debug.Log($"[{ClassName}] GameManage start to update");
  
                     _ = _session.StartReceiving();
+                    _ = _session.Send(new MsgJoinGame());
                     startOnce = true;
                 }
             }
@@ -90,8 +104,13 @@ namespace FS.Manager
 
         public override void DoUpdate(Fix64 deltaTime)
         {
+            if (!_gameManager.hasStart || isLeaving)
+            {
+                return;
+            }
+
             _playerInputManager._DoUpdate(deltaTime);
-            if (SendFrameLead >= MaxSendFrameLead)
+            if (SendFrameLead > MaxSendFrameLead)
             {
                 return;
             }
@@ -131,16 +150,18 @@ namespace FS.Manager
                 return;
             }
 
-            if (serverFrameInput.frameId < syncFrame)
+            lock (frameInputLock)
             {
-                return;
-            }
- 
+                ServerFrame = System.Math.Max(ServerFrame,
+                    System.Math.Max(serverFrameInput.serverFrame, serverFrameInput.frameId + 1));
+                if (serverFrameInput.frameId < syncFrame)
+                {
+                    return;
+                }
 
-            //TODO:修改成保存全部
-            //syncFrame = serverFrameInput.frameId;
-            receivedFrame = System.Math.Max(receivedFrame, serverFrameInput.frameId + 1);
-            frameInputs[serverFrameInput.frameId] = serverFrameInput.inputs;
+                receivedFrame = System.Math.Max(receivedFrame, serverFrameInput.frameId + 1);
+                frameInputs[serverFrameInput.frameId] = serverFrameInput.inputs;
+            }
  
             
         }
@@ -148,32 +169,29 @@ namespace FS.Manager
         
         public PlayerInputInfo[] GetCurrentFrameInput()
         {
-            //TODO:随之修改成保存全部
-            int current = (int)(syncFrame);
-            if (current < 0 || current >= receivedFrame)//执行超前了
+            lock (frameInputLock)
             {
-                // TODO:?是否有更好的写法
-                return null;
-            }
-            
-            try
-            {
-                if (!frameInputs.TryGetValue(syncFrame, out var inputs))
+                if (syncFrame >= ExecutionTargetFrame || syncFrame >= receivedFrame)
                 {
                     return null;
                 }
 
-                frameInputs.Remove(syncFrame);
-                syncFrame++;
-                return inputs;
-                
-            }
-            catch (Exception e)
-            {
-                
-                Debug.LogError($"[{ClassName}] index: {current} {Thread.CurrentThread.ManagedThreadId}  {acceptedPlayerInputInfos.Count}\nError getting frame input: {e.Message}\n,s:{e.StackTrace}");
-                // TODO:?是否有更好的写法
-                return null;
+                try
+                {
+                    if (!frameInputs.TryGetValue(syncFrame, out var inputs))
+                    {
+                        return null;
+                    }
+
+                    frameInputs.Remove(syncFrame);
+                    syncFrame++;
+                    return inputs;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"[{ClassName}] frame: {syncFrame} {Thread.CurrentThread.ManagedThreadId}\nError getting frame input: {e.Message}\n,s:{e.StackTrace}");
+                    return null;
+                }
             }
         }
         
@@ -184,17 +202,69 @@ namespace FS.Manager
         private void OnApplicationQuit()
         {
             Debug.Log($"[{ClassName}] NetworkManager DoDestroy");
-            
+            LeaveGame();
             _session.Dispose();
+        }
+
+        public void LeaveGame()
+        {
+            if (!_gameManager.hasStart || isLeaving || _session == null)
+            {
+                return;
+            }
+
+            isLeaving = true;
+            _ = _session.Send(new MsgLeaveGame());
+        }
+
+        public void CompleteLeave()
+        {
+            _session?.Dispose();
         }
 
         public void StartGame(MsgStartGame msgStartGame)
         {
-            syncFrame = 0;
-            receivedFrame = 0; 
-            _gameManager.ClientSendFrame = 0;
-            acceptedPlayerInputInfos.Clear();
-            frameInputs.Clear();
+            ResetFrameState(0, 0);
+        }
+
+        public void JoinGame(MsgJoinGameAck joinGameAck)
+        {
+            long ownJoinFrame = joinGameAck.serverFrame;
+            if (joinGameAck.playerIds != null && joinGameAck.playerJoinFrames != null)
+            {
+                for (int i = 0; i < joinGameAck.playerIds.Length && i < joinGameAck.playerJoinFrames.Length; i++)
+                {
+                    if (joinGameAck.playerIds[i] == joinGameAck.playerId)
+                    {
+                        ownJoinFrame = joinGameAck.playerJoinFrames[i];
+                    }
+                }
+            }
+
+            ResetFrameState(joinGameAck.serverFrame,
+                System.Math.Max(joinGameAck.serverFrame, ownJoinFrame));
+        }
+
+        public void UpdateServerFrame(long serverFrame)
+        {
+            lock (frameInputLock)
+            {
+                ServerFrame = System.Math.Max(ServerFrame, serverFrame);
+            }
+        }
+
+        private void ResetFrameState(long serverFrame, long sendFrame)
+        {
+            lock (frameInputLock)
+            {
+                syncFrame = 0;
+                receivedFrame = 0;
+                ServerFrame = serverFrame;
+                isLeaving = false;
+                _gameManager.ClientSendFrame = sendFrame;
+                acceptedPlayerInputInfos.Clear();
+                frameInputs.Clear();
+            }
         }
  
     }

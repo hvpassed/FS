@@ -65,7 +65,7 @@ namespace FS.Server
             // //HexFileHelper.SaveBytesAsHexString(bytes, "send.txt");
             // Send(bytes);
 
-            StartReceiving();
+            _ = StartReceiving();
 
         }
 
@@ -86,8 +86,6 @@ namespace FS.Server
             catch (IOException ex)
             {
                 logger.Info("Disconnect");
-                Disconnect();
-                Dispose();
             }
             catch (Exception ex)
             {
@@ -95,7 +93,7 @@ namespace FS.Server
                 logger.Error($"Receiving loop stopped: {ex.Message}");
             }
 
-            Disconnect();
+            Dispose();
         }
 
         public async Task Send(byte[] data)
@@ -133,6 +131,12 @@ namespace FS.Server
         }
         public override void Dispose()
         {
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            IsDisposed = true;
             if (_tcpClient != null)
             {
                 _tcpClient.Close();
@@ -165,6 +169,12 @@ namespace FS.Server
                     MsgFrameInput msgFrameInput = message as MsgFrameInput;
                     //logger.Warn($"MsgFrameInput received: {msgFrameInput?.playerId} {msgFrameInput?.inputs}");
                     _belongToRoom.ProcessInput(msgFrameInput);
+                    break;
+                case MessageType.JoinGame:
+                    _belongToRoom.JoinPlayer(this, (MsgJoinGame)message);
+                    break;
+                case MessageType.LeaveGame:
+                    _belongToRoom.LeavePlayer(this);
                     break;
             }
         }

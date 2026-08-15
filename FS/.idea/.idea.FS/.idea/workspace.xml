@@ -11,25 +11,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="476121ec-ef6e-426c-8eb6-2719e8f5d17b" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.FS/.idea/projectSettingsUpdater.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.FS/.idea/projectSettingsUpdater.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.FS/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.FS/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainScene.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Controller/Manager/EntityManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Controller/Manager/EntityManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Controller/Manager/FSPlayerInputManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Controller/Manager/FSPlayerInputManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Controller/Manager/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Controller/Manager/GameManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Controller/Manager/NetworkManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Controller/Manager/NetworkManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Network/NetBase/Sender.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Network/NetBase/Sender.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Network/Message/MessageFactory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Network/Message/MessageFactory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Network/Message/MessageType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Network/Message/MessageType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Network/Message/Msg.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Network/Message/Msg.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Network/NetBase/Session.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Network/NetBase/Session.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Model/Entity/FMove.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Model/Entity/FMove.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Model/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Model/Player.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/View/UI/PacketStatisticsView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/View/UI/PacketStatisticsView.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Server/.idea/.idea.Server/.idea/projectSettingsUpdater.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/.idea/.idea.Server/.idea/projectSettingsUpdater.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/.idea/.idea.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/.idea/.idea.Server/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/ClientSession.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/ClientSession.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Server/Server/NetProxy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/NetProxy.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/Room.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/Room.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/bin/Debug/net9.0/Assembly-CSharp.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/bin/Debug/net9.0/Assembly-CSharp.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Server/Server/bin/Debug/net9.0/Server.deps.json" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/bin/Debug/net9.0/Server.deps.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/bin/Debug/net9.0/Server.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/bin/Debug/net9.0/Server.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/bin/Debug/net9.0/Server.exe" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/bin/Debug/net9.0/Server.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.AssemblyInfo.cs" afterDir="false" />
@@ -38,7 +36,6 @@
       <change beforePath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.assets.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.csproj.AssemblyReference.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.csproj.CoreCompileInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.csproj.FileListAbsolute.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.dll" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/Server.sourcelink.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/../Server/Server/obj/Debug/net9.0/apphost.exe" afterDir="false" />
@@ -164,7 +161,7 @@
       <method v="2" />
     </configuration>
     <configuration name="独立播放器" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$PROJECT_DIR$/../../../Build/FS\FS.exe" />
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../Build\FS.exe" />
       <option name="PROGRAM_PARAMETERS" value="" />
       <option name="WORKING_DIRECTORY" value="E:\Unity\Build\FS" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -239,6 +236,7 @@
       <workItem from="1786151507726" duration="1055000" />
       <workItem from="1786260668315" duration="4106000" />
       <workItem from="1786346593723" duration="4513000" />
+      <workItem from="1786773064025" duration="2046000" />
     </task>
     <task id="LOCAL-00001" summary="客户端操作">
       <option name="closed" value="true" />

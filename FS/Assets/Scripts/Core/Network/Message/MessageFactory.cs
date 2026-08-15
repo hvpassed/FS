@@ -112,6 +112,16 @@ namespace FS.Network
                     return MessagePackSerializer.Deserialize<MsgStartGame>(data);
                 case MessageType.FrameInput:
                     return MessagePackSerializer.Deserialize<MsgFrameInput>(data);
+                case MessageType.JoinGame:
+                    return MessagePackSerializer.Deserialize<MsgJoinGame>(data);
+                case MessageType.JoinGameAck:
+                    return MessagePackSerializer.Deserialize<MsgJoinGameAck>(data);
+                case MessageType.PlayerJoined:
+                    return MessagePackSerializer.Deserialize<MsgPlayerJoined>(data);
+                case MessageType.LeaveGame:
+                    return MessagePackSerializer.Deserialize<MsgLeaveGame>(data);
+                case MessageType.PlayerLeft:
+                    return MessagePackSerializer.Deserialize<MsgPlayerLeft>(data);
                 default:
                     return null;
             }

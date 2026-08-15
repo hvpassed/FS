@@ -63,6 +63,15 @@ namespace FS.Model
             this.view = viewPrefab;
         }
 
+        public void DestroyView()
+        {
+            if (view != null)
+            {
+                GameObject.Destroy(view);
+                view = null;
+            }
+        }
+
         
         
         // public void Regis()

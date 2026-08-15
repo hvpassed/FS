@@ -101,7 +101,7 @@ namespace FS.Server
             TcpClient tcpClient = await tcpListener.AcceptTcpClientAsync();
             ClientSession clientSession = new ClientSession(tcpClient);
             logger.Info($"Accepting client: {tcpClient.Client.RemoteEndPoint}");
-            room.AddPlayer(clientSession,getId());
+            room.AddSession(clientSession, getId());
 
             return clientSession;
         }

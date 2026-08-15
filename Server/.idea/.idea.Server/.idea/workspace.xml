@@ -11,38 +11,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4e707b2b-d515-430f-9377-e4b30048535c" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/../FS/.idea/.idea.FS/.idea/projectSettingsUpdater.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/.idea/.idea.FS/.idea/projectSettingsUpdater.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../FS/.idea/.idea.FS/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/.idea/.idea.FS/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../FS/Assets/Scenes/MainScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scenes/MainScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FS/Assets/Scripts/Controller/Manager/EntityManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scripts/Controller/Manager/EntityManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../FS/Assets/Scripts/Controller/Manager/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scripts/Controller/Manager/GameManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../FS/Assets/Scripts/Controller/Manager/NetworkManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scripts/Controller/Manager/NetworkManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FS/Assets/Scripts/Core/Network/Message/MessageFactory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scripts/Core/Network/Message/MessageFactory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FS/Assets/Scripts/Core/Network/Message/MessageType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scripts/Core/Network/Message/MessageType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FS/Assets/Scripts/Core/Network/Message/Msg.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scripts/Core/Network/Message/Msg.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../FS/Assets/Scripts/Core/Network/NetBase/Session.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scripts/Core/Network/NetBase/Session.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../FS/Assets/Scripts/View/UI/PacketStatisticsView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FS/Assets/Scripts/View/UI/PacketStatisticsView.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Server/.idea/projectSettingsUpdater.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Server/.idea/projectSettingsUpdater.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Server/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Server/ClientSession.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Server/ClientSession.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Server/NetProxy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Server/NetProxy.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Server/Room.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Server/Room.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/bin/Debug/net9.0/Assembly-CSharp.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Server/bin/Debug/net9.0/Assembly-CSharp.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/bin/Debug/net9.0/Server.deps.json" beforeDir="false" afterPath="$PROJECT_DIR$/Server/bin/Debug/net9.0/Server.deps.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/bin/Debug/net9.0/Server.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Server/bin/Debug/net9.0/Server.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/bin/Debug/net9.0/Server.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Server/bin/Debug/net9.0/Server.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.assets.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.csproj.AssemblyReference.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.csproj.CoreCompileInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/Server.sourcelink.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/apphost.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/ref/Server.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/ref/Server.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Debug/net9.0/refint/Server.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Debug/net9.0/refint/Server.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/Server.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/Server.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/project.assets.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/project.nuget.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/project.packagespec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/project.packagespec.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Server/obj/rider.project.model.nuget.info" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/rider.project.model.nuget.info" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Server/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/Server/obj/rider.project.restore.info" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,12 +46,12 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/4f21b49fd9a46b26387bb4918d78aeb486af1c1fcddfd3862c94892d76a5df/Socket.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/525d52585f9c56d742fa4cccbfd5f4864e1ba7a77ba35105172c8c8787c041/AsyncVoidMethodBuilder.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/cd78d721b4d2e087973589a192ed78a87972d99119f316e56312c4db6e1b078/SocketPal.Windows.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://E:/Unity/Projects/FS-ALL/Server/Server/obj/Debug/net9.0/Server.AssemblyInfo.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/5d3c3afeb0f348a2a87ac4948c9040bf4800/8c/4e3a6fde/IgnoreMemberAttribute.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="Toolset" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 1
@@ -135,6 +120,37 @@
         <option name="Build" />
       </method>
     </configuration>
+    <configuration name="Server" type="DotNetProject" factoryName=".NET Project">
+      <option name="EXE_PATH" value="" />
+      <option name="PROGRAM_PARAMETERS" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <option name="USE_MONO" value="0" />
+      <option name="RUNTIME_ARGUMENTS" value="" />
+      <option name="AUTO_ATTACH_CHILDREN" value="0" />
+      <option name="PROJECT_PATH" value="$PROJECT_DIR$/Server/Server.csproj" />
+      <option name="PROJECT_EXE_PATH_TRACKING" value="1" />
+      <option name="PROJECT_ARGUMENTS_TRACKING" value="1" />
+      <option name="PROJECT_WORKING_DIRECTORY_TRACKING" value="1" />
+      <option name="PROJECT_KIND" value="DotNetCore" />
+      <option name="PROJECT_TFM" value="" />
+      <method v="2">
+        <option name="Build" />
+      </method>
+    </configuration>
+    <configuration name="启动 Unity" type="RunUnityExe" factoryName="Unity Executable">
+      <option name="EXE_PATH" value="E:\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath E:\Unity\Projects\FS-ALL\Server -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="E:\Unity\Projects\FS-ALL\Server" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
     <configuration name="启动 Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="E:\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath E:\Unity\Projects\FS-ALL\Server -debugCodeOptimization" />
@@ -153,6 +169,29 @@
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
       <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
+    <configuration name="单元测试(批处理模式)" type="RunUnityExe" factoryName="Unity Executable">
+      <option name="EXE_PATH" value="E:\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath E:\Unity\Projects\FS-ALL\Server -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="E:\Unity\Projects\FS-ALL\Server" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
+    <configuration name="附加到 Unity 编辑器" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
+      <option name="allowRunningInParallel" value="false" />
+      <option name="listenPortForConnections" value="false" />
+      <option name="pid" />
+      <option name="projectPathOnTarget" />
+      <option name="runtimes">
+        <list />
+      </option>
+      <option name="selectedOptions">
+        <list />
+      </option>
       <method v="2" />
     </configuration>
     <configuration name="附加到 Unity 编辑器" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
@@ -201,6 +240,11 @@
       <workItem from="1786151902960" duration="2460000" />
       <workItem from="1786174515130" duration="600000" />
       <workItem from="1786255657074" duration="3206000" />
+      <workItem from="1786421731931" duration="1817000" />
+      <workItem from="1786507212488" duration="3770000" />
+      <workItem from="1786597774355" duration="921000" />
+      <workItem from="1786769249077" duration="2000000" />
+      <workItem from="1786774619323" duration="364000" />
     </task>
     <servers />
   </component>

@@ -6,6 +6,11 @@ namespace FS.Network
         CTL,
         StartGame,
         FrameInput,
+        JoinGame,
+        JoinGameAck,
+        PlayerJoined,
+        LeaveGame,
+        PlayerLeft,
         UNKNOWN,
     }
 }
